@@ -1,0 +1,50 @@
+import type { Metadata } from "next";
+import { redirect } from "next/navigation";
+import { Toaster } from "sonner";
+import { EmploymentShell } from "@/components/employment/employment-shell";
+import { requireAuth } from "@/server/auth/session";
+import { getEmploymentShellData } from "@/lib/employment/shell";
+import { prisma } from "@/lib/prisma";
+
+export const metadata: Metadata = {
+  title: "Overseas Employment",
+  robots: { index: false, follow: false },
+};
+
+export default async function EmploymentLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  const session = await requireAuth();
+  let user;
+  try {
+    user = await prisma.user.findUnique({
+      where: { id: session.user.id },
+      select: { serviceType: true },
+    });
+  } catch {
+    user = { serviceType: "EMPLOYMENT" as const };
+  }
+
+  if (user?.serviceType === "STUDY") {
+    redirect("/dashboard");
+  }
+
+  const shell = await getEmploymentShellData(session.user.id);
+
+  return (
+    <>
+      <EmploymentShell
+        user={session.user}
+        unreadNotifications={shell.unreadNotifications}
+        profileComplete={shell.profileComplete}
+        profileCompletion={shell.profileCompletion}
+        workflowStep={shell.workflowStep}
+      >
+        {children}
+      </EmploymentShell>
+      <Toaster position="top-center" />
+    </>
+  );
+}
