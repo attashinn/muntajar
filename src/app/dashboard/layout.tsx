@@ -7,6 +7,8 @@ import { requireAuth } from "@/server/auth/session";
 import { getStudentShellData } from "@/lib/student/shell";
 import { prisma } from "@/lib/prisma";
 
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = {
   title: "Dashboard",
   robots: { index: false, follow: false },

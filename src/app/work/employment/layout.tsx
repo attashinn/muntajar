@@ -6,6 +6,8 @@ import { requireAuth } from "@/server/auth/session";
 import { getEmploymentShellData } from "@/lib/employment/shell";
 import { prisma } from "@/lib/prisma";
 
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = {
   title: "Overseas Employment",
   robots: { index: false, follow: false },

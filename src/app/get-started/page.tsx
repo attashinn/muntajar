@@ -6,6 +6,8 @@ import { getCurrentUser } from "@/server/auth/session";
 import { getStudentProfile, hasStudentPaid } from "@/lib/student/queries";
 import { prisma } from "@/lib/prisma";
 
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = {
   title: "Get Started",
   description:
